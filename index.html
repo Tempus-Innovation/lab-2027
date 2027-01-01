@@ -159,7 +159,7 @@ h1 .l2{background:linear-gradient(90deg,var(--cyanb),var(--violetb),var(--cyanb)
 <div class="house" id="house">
 <article class="room wide" data-r="deck"><button type="button" aria-expanded="false"><img src="img/deck.jpg" alt="Rooftop deck with telescope and solar panels above moonlit rice fields" loading="lazy" decoding="async"><span><i></i>Stargazing deck and solar roof<b>+</b></span></button><div class="more" hidden></div></article>
 <article class="room r" data-r="suites"><button type="button" aria-expanded="false"><img src="img/suites.jpg" alt="Timber bedroom suite opening onto a private garden" loading="lazy" decoding="async"><span><i></i>Team suites<b>+</b></span></button><div class="more" hidden></div></article>
-<article class="room r" data-r="compute"><button type="button" aria-expanded="false"><img src="img/compute.jpg" alt="Glass-walled compute room with three RGB-lit GPU towers" loading="lazy" decoding="async"><span><i></i>Compute room<b>+</b></span></button><div class="more" hidden></div></article>
+<article class="room r" data-r="compute"><button type="button" aria-expanded="false"><img src="img/compute.jpg" alt="Glass-walled compute room with a three-monitor workstation, one screen upright, and three RGB-lit GPU towers" loading="lazy" decoding="async"><span><i></i>Compute room<b>+</b></span></button><div class="more" hidden></div></article>
 <article class="room r" data-r="library"><button type="button" aria-expanded="false"><img src="img/library.jpg" alt="Double-height library with a glass whiteboard and long table" loading="lazy" decoding="async"><span><i></i>Library and whiteboards<b>+</b></span></button><div class="more" hidden></div></article>
 <article class="room r" data-r="living"><button type="button" aria-expanded="false"><img src="img/living.jpg" alt="Bamboo living room with two slim Nixie tube lamps opening onto the pool" loading="lazy" decoding="async"><span><i></i>Giant living room<b>+</b></span></button><div class="more" hidden></div></article>
 <article class="room r" data-r="family"><button type="button" aria-expanded="false"><img src="img/family.jpg" alt="Long dining table set with a shared Vietnamese meal" loading="lazy" decoding="async"><span><i></i>Family room<b>+</b></span></button><div class="more" hidden></div></article>
@@ -328,8 +328,8 @@ function step(){bx.clearRect(0,0,b.width,b.height);parts=parts.filter(p=>p.l>0);
 const state={t:0,n:5,p:3,g:1,c:2};
 const COL={ai:'#3fe0f0',cloud:'#6d5bf0',pay:'#9d8fff',home:'#ffc56b',food:'#ff8fab',run:'#7f8aa3'};
 const FLEET=[
-{name:'RTX PRO 6000 workstation',gb:96,kw:1,price:25000,n:[1,2,4],listed:false,spec:'96 GB on one card. The heavy lifter for large models and training.',cost:'Card $16,000 to $20,000; about $25,000 built'},
-{name:'RTX 5090 RGB tower',gb:32,kw:.9,price:9000,n:[1,3,4],listed:true,spec:'32 GB. Lit-up desktop for simulation, vision and agent runs.',cost:'About $9,000 built'},
+{name:'RTX PRO 6000 workstation',gb:96,kw:1,price:25000,n:[1,2,4],listed:false,spec:'96 GB on one card. The heavy lifter for large models and training. Three screens, one upright.',cost:'Card $16,000 to $20,000; about $25,000 built'},
+{name:'RTX 5090 RGB tower',gb:32,kw:.9,price:9000,n:[1,3,4],listed:true,spec:'32 GB. Lit-up desktop for simulation, vision and agent runs. Three screens, one upright.',cost:'About $9,000 built'},
 {name:'MSI Titan 18 HX laptop',gb:24,kw:.4,price:7000,n:[1,3,5],listed:true,spec:'RTX 5090 Laptop with 24 GB, per-key RGB. Goes to demos and field work.',cost:'About $7,000'},
 {name:'NVIDIA DGX Spark',gb:128,kw:.24,price:6950,n:[0,2,4],listed:true,spec:'128 GB of shared memory in a small box. Slower, but holds big models.',cost:'$6,950'}];
 const LINK=[1500,5000,12000],peakKw=t=>FLEET.reduce((a,f)=>a+f.n[t]*f.kw,0);
@@ -377,6 +377,7 @@ const once=[
 ...FLEET.filter(f=>f.n[t]).map(f=>L(`${f.n[t]} × ${f.name}`,f.n[t]*f.price,f.listed,`${f.cost} each.`)),
 L('Network switch, cables, rack and backup power',LINK[t],false),
 L('Brain server and storage',k([8000,15000,25000]),false),
+L(`${FLEET[0].n[t]+FLEET[1].n[t]} × three-monitor sets, one screen upright`,(FLEET[0].n[t]+FLEET[1].n[t])*1950,false,'Per desktop workstation: three 27-inch 4K screens at about $599 each (Dell U2725QE at Best Buy), plus about $150 for a three-screen arm.'),
 L(`${k([1,2,2])} × Razer AVA desk hologram`,k([1,2,2])*1300,false,'Razer has not posted a price; each takes a $20 refundable reservation. Outside guesses run from about $150 to $1,299, so budgeted at $1,300 each. Reservations ship to the US only. Needs a Windows PC, and has a camera and mic.'),
 L('Laptops and screens for everyone else',Math.max(0,n-FLEET[2].n[t])*k([2500,3500,4500]),false,'People without a Titan.')]],
 ['pay','Maker space',[
