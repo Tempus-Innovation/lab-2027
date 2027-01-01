@@ -1,0 +1,422 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lab 2027: Da Nang R&amp;D Lab</title>
+<meta name="claude:search" content="Animated, space-themed page for a 2027 R&amp;D lab and living hub in a rice-field villa in Hoi An, Da Nang: light up the rooms, price the lab in US dollars across three sizes (AI plans, GPU compute, team, villa, Grab food delivery, private chef, maker space) and follow the quarterly flight plan. Dark starfield with cyan and violet.">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--ink:#05070d;--ink2:#0b0f1a;--panel:#0e1322;--line:rgba(140,170,220,.16);--line2:rgba(140,170,220,.32);--text:#e7ecf5;--muted:#99a3b8;--cyan:#00a9c0;--cyanb:#3fe0f0;--violet:#6d5bf0;--violetb:#9d8fff;--amber:#ffc56b;--sg:'Space Grotesk',system-ui,sans-serif;--mono:'JetBrains Mono',ui-monospace,monospace;--body:'Inter',system-ui,sans-serif;--ease:cubic-bezier(.2,.7,.1,1)}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{background:var(--ink);color:var(--text);font:16px/1.6 var(--body);overflow-x:hidden;-webkit-font-smoothing:antialiased}
+a{color:var(--cyanb)}button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:2px solid var(--cyanb);outline-offset:3px}
+.wrap{max-width:1160px;margin:0 auto;padding:0 20px;position:relative;z-index:2}
+section{padding:90px 0 20px;scroll-margin-top:50px}
+h2{font:500 clamp(34px,6vw,60px)/1.05 var(--sg);letter-spacing:-.025em}
+h2 em{font-style:normal;color:var(--cyanb)}
+.kicker{display:flex;align-items:center;gap:14px;font:12px var(--mono);letter-spacing:.22em;text-transform:uppercase;color:var(--muted);margin-bottom:18px}
+.kicker b{color:var(--cyanb);font-weight:500}.kicker:after{content:"";height:1px;flex:1 1 0;max-width:160px;min-width:0;background:linear-gradient(90deg,var(--line2),transparent)}
+.lead{color:var(--muted);font-size:18px;max-width:58ch;margin-top:16px}
+.btn{font:500 12px var(--mono);letter-spacing:.14em;text-transform:uppercase;min-height:46px;padding:0 22px;border:1px solid var(--line2);border-radius:999px;background:rgba(11,15,26,.7);display:inline-flex;align-items:center;gap:10px;text-decoration:none;color:var(--text);transition:.35s var(--ease)}
+.btn:hover{border-color:var(--cyanb);color:var(--cyanb);transform:translateY(-2px)}
+.btn.solid{background:var(--text);color:var(--ink);border-color:var(--text)}.btn.solid:hover{background:var(--cyanb);border-color:var(--cyanb)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+#stars,#burst{position:fixed;inset:0;width:100%;height:100%;pointer-events:none}#stars{z-index:0}#burst{z-index:80}
+.nebula{position:fixed;inset:-20%;z-index:0;pointer-events:none;background:radial-gradient(40% 35% at 78% 18%,rgba(109,91,240,.22),transparent 70%),radial-gradient(35% 30% at 12% 70%,rgba(0,169,192,.17),transparent 70%),radial-gradient(60% 50% at 50% 120%,rgba(63,224,240,.1),transparent 70%);animation:drift 24s ease-in-out infinite alternate}
+@keyframes drift{to{transform:translate3d(-4%,3%,0) scale(1.08)}}
+.top{position:fixed;top:0;left:0;right:0;z-index:50;background:rgba(5,7,13,.74);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.bar{max-width:1160px;margin:0 auto;padding:12px 20px;display:flex;align-items:center;justify-content:space-between;gap:16px}
+.brand{display:flex;align-items:center;gap:10px;font:600 15px var(--sg)}.brand small{font:10.5px var(--mono);letter-spacing:.2em;color:var(--muted);text-transform:uppercase}
+.nav{display:flex;margin-left:auto;gap:24px;font:11.5px var(--mono);letter-spacing:.16em;text-transform:uppercase}.nav a{color:var(--muted);text-decoration:none;padding:6px 0}.nav a:hover{color:var(--text)}
+#progress{position:absolute;left:0;bottom:-1px;height:2px;width:0;background:linear-gradient(90deg,var(--cyanb),var(--violet))}
+@media(max-width:700px){.nav{display:none}}
+.adm{font:500 11px var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--muted);text-decoration:none;border:1px solid var(--line2);border-radius:999px;min-height:36px;display:inline-flex;align-items:center;padding:0 14px}.adm:hover{color:var(--cyanb);border-color:var(--cyanb)}
+footer{margin-top:70px;border-top:1px solid var(--line);padding:26px 0 50px;color:var(--muted);font-size:13px}
+</style>
+<canvas id="stars" aria-hidden="true"></canvas><div class="nebula" aria-hidden="true"></div><canvas id="burst" aria-hidden="true"></canvas>
+<header class="top"><div class="bar">
+<div class="brand"><svg width="28" height="28" viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="29" fill="none" stroke="#3fe0f0" stroke-width="2"/><circle cx="32" cy="32" r="18" fill="none" stroke="#9d8fff" stroke-width="1.5" stroke-dasharray="3 5"/><circle cx="32" cy="32" r="7" fill="#3fe0f0"/><circle cx="54" cy="20" r="3.5" fill="#6d5bf0"/></svg>Taj Sarin <small>Lab 2027</small></div>
+<nav class="nav" aria-label="Sections"><a href="#lab">Lab</a><a href="#budget">Budget</a><a href="#flight">Flight plan</a></nav>
+<a class="adm" href="https://claude.ai/artifact/RfHvGFycfyXKTUhAEiLk71" target="_blank" rel="noopener">Admin</a>
+</div><div id="progress"></div></header>
+
+<style>
+.hero{min-height:100vh;min-height:100svh;display:flex;align-items:center;padding:90px 0 40px}
+.hero .wrap{display:grid;grid-template-columns:1.15fr .85fr;gap:30px;align-items:center;width:100%}
+.eyebrow{display:flex;align-items:center;gap:12px;font:12px var(--mono);letter-spacing:.22em;text-transform:uppercase;color:var(--cyanb);margin-bottom:22px}.eyebrow:before{content:"";width:34px;height:1px;background:var(--cyanb)}
+h1{font:500 clamp(58px,10vw,128px)/.94 var(--sg);letter-spacing:-.045em}
+h1 span{display:block;animation:rise 1.1s var(--ease) both}
+h1 .l2{background:linear-gradient(90deg,var(--cyanb),var(--violetb),var(--cyanb));background-size:200% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:rise 1.1s .15s var(--ease) both,shine 6s linear infinite;padding-bottom:.06em}
+@keyframes rise{from{opacity:0;transform:translateY(46px);filter:blur(10px)}}
+@keyframes shine{to{background-position:-200% 0}}
+.hero p{margin-top:24px;font-size:clamp(17px,2vw,21px);color:var(--muted);max-width:36ch;animation:rise 1s .3s var(--ease) both}
+.ctas{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px;animation:rise 1s .45s var(--ease) both}
+.count{display:flex;gap:10px;margin-top:38px;animation:rise 1s .6s var(--ease) both}
+.count div{min-width:74px;border:1px solid var(--line);border-radius:14px;padding:12px 10px;text-align:center;background:rgba(14,19,34,.65)}
+.count b{display:block;font:500 30px/1 var(--sg);font-variant-numeric:tabular-nums}.count small{font:10px var(--mono);letter-spacing:.16em;text-transform:uppercase;color:var(--muted)}
+.countlab{font:11px var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin-top:10px}
+.orbit{width:100%;max-width:500px;justify-self:center;transition:transform .3s}.orbit svg{width:100%;height:auto;display:block;overflow:visible}
+.spin{transform-origin:260px 260px;animation:spin linear infinite}@keyframes spin{to{transform:rotate(360deg)}}
+.orbit text{font:600 24px var(--mono);fill:#e7ecf5;letter-spacing:.08em;paint-order:stroke;stroke:#05070d;stroke-width:6px;stroke-linejoin:round}
+.counter{transform-origin:0 0;animation:spin linear infinite reverse}
+@media(max-width:900px){.hero .wrap{grid-template-columns:1fr}.orbit{max-width:340px;margin-top:10px}.count div{min-width:0;flex:1}}
+</style>
+<section class="hero"><div class="wrap">
+<div>
+<div class="eyebrow">Mission 2027 · Da Nang, Vietnam</div>
+<h1><span>Da Nang</span><span class="l2">R&amp;D Lab</span></h1>
+<p>The 2027 goal: a living hub where a team solves big problems, sponsored, equipped and built to spark invention.</p>
+<div class="ctas"><a class="btn solid" href="#lab">Enter the lab ↓</a><a class="btn" href="#budget">See the budget</a></div>
+<div class="count" aria-label="Time left until 31 December 2027"><div><b id="cd">364</b><small>days</small></div><div><b id="ch">00</b><small>hrs</small></div><div><b id="cm">00</b><small>min</small></div><div><b id="cs">00</b><small>sec</small></div></div>
+<div class="countlab">Left to open it · 31 Dec 2027</div>
+</div>
+<div class="orbit" id="orbit" aria-hidden="true"><svg viewBox="0 0 520 520">
+<defs><radialGradient id="core"><stop offset="0" stop-color="#3fe0f0" stop-opacity=".9"/><stop offset=".4" stop-color="#00a9c0" stop-opacity=".3"/><stop offset="1" stop-color="#00a9c0" stop-opacity="0"/></radialGradient><linearGradient id="arc" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#3fe0f0"/><stop offset="1" stop-color="#6d5bf0"/></linearGradient></defs>
+<circle cx="260" cy="260" r="130" fill="url(#core)"/>
+<g fill="none" stroke="#8caadc"><circle cx="260" cy="260" r="100" opacity=".3"/><circle cx="260" cy="260" r="160" opacity=".24" stroke-dasharray="2 7"/><circle cx="260" cy="260" r="200" opacity=".18"/><circle cx="260" cy="260" r="236" opacity=".14" stroke-dasharray="1 9"/></g>
+<circle cx="260" cy="260" r="48" fill="#0b0f1a" stroke="#3fe0f0" stroke-width="1.5"/><text x="260" y="266" text-anchor="middle">LAB</text>
+<g class="spin" style="animation-duration:18s"><path d="M260 160A100 100 0 0 1 360 260" fill="none" stroke="url(#arc)" stroke-width="3"/><circle cx="360" cy="260" r="6" fill="#3fe0f0"/></g>
+<g class="spin" style="animation-duration:40s"><g transform="translate(100 260)"><g class="counter" style="animation-duration:40s"><circle r="9" fill="#9d8fff"/><text y="36" text-anchor="middle">COMPUTE</text></g></g><g transform="translate(420 260)"><g class="counter" style="animation-duration:40s"><circle r="9" fill="#3fe0f0"/><text y="36" text-anchor="middle">MAKERS</text></g></g><g transform="translate(260 60)"><g class="counter" style="animation-duration:40s"><circle r="9" fill="#ffc56b"/><text y="36" text-anchor="middle">PEOPLE</text></g></g><g transform="translate(260 460)"><g class="counter" style="animation-duration:40s"><circle r="9" fill="#e7ecf5"/><text y="36" text-anchor="middle">PROBLEMS</text></g></g></g>
+</svg></div>
+</div></section>
+
+<style>
+.labbar{display:flex;flex-wrap:wrap;align-items:center;gap:12px;margin:28px 0 18px}
+.online{font:12px var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--cyanb)}
+.house{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;align-items:start}
+.shot{margin:0 0 16px;border:1px solid var(--line2);border-radius:22px;overflow:hidden;background:#0b0f1a;box-shadow:0 0 60px -24px var(--cyanb)}
+.shot img{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover}
+.shot figcaption{padding:12px 16px;font-size:14px;color:var(--muted)}
+.room{border:1px solid var(--line);border-radius:18px;background:#0b0f1a;overflow:hidden;transition:border-color .4s,box-shadow .5s}
+.room>button{position:relative;display:block;width:100%;padding:0;border:0;background:none;text-align:left;cursor:pointer}
+.room img{display:block;width:100%;height:auto;aspect-ratio:3/2;object-fit:cover;filter:grayscale(1) brightness(.28);transition:filter 1.1s,transform 1.4s var(--ease)}
+.room:hover img{transform:scale(1.04)}
+.room span{position:absolute;left:0;right:0;bottom:0;display:flex;align-items:center;gap:10px;padding:34px 16px 12px;font:500 18px var(--sg);color:#fff;background:linear-gradient(transparent,rgba(3,5,10,.92))}
+.room span i{width:9px;height:9px;border-radius:50%;background:#46506a;flex:none;transition:.4s}
+.room span b{margin-left:auto;font:500 22px var(--sg);color:var(--cyanb);transition:transform .4s var(--ease)}
+.room.on img{filter:none}.room.on span i{background:var(--cyanb);box-shadow:0 0 12px var(--cyanb)}
+.room.on{box-shadow:0 0 30px -14px rgba(63,224,240,.7)}
+.room.sel{border-color:var(--cyanb);box-shadow:0 0 0 1px var(--cyanb),0 0 44px -10px rgba(63,224,240,.8)}
+.room.sel span b{transform:rotate(45deg)}
+.room .more{padding:14px 16px 16px;animation:rise .5s var(--ease) both}
+.more small{display:block;font:11px var(--mono);letter-spacing:.2em;text-transform:uppercase;color:var(--violetb);margin:0 0 4px}
+.more p{color:#c9d0de;font-size:15px;margin-bottom:12px}.more p:last-child{margin-bottom:0}
+.more[hidden]{display:none}
+.wide{grid-column:1/-1}.wide img{aspect-ratio:21/9}
+.renote{margin-top:12px;font-size:13px;color:var(--muted)}
+.rig{margin-top:34px}
+.rig h3{font:500 clamp(28px,4vw,40px)/1.1 var(--sg);letter-spacing:-.02em;margin-bottom:8px}
+.rig>p{color:var(--muted);max-width:70ch}
+.rig .shot{margin-top:18px}
+.pick{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:18px 0 12px}
+.pick button{min-height:48px;border-radius:14px;border:1px solid var(--line);background:rgba(14,19,34,.82);font:500 15px var(--sg);cursor:pointer}
+.pick button[aria-pressed=true]{border-color:var(--cyanb);background:rgba(63,224,240,.12)}
+.gear{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.gear article{border:1px solid var(--line);border-radius:18px;padding:16px;background:rgba(14,19,34,.86)}
+.gear article.off{opacity:.45}
+.gear h4{font:500 18px/1.25 var(--sg);display:flex;justify-content:space-between;gap:10px}
+.gear h4 em{font:500 22px var(--sg);font-style:normal;color:var(--cyanb);white-space:nowrap}
+.gear p{font-size:14px;color:var(--muted);margin-top:6px}.gear .pr{font:13px var(--mono);color:var(--text);margin-top:8px}
+.wire{margin-top:16px;border:1px solid var(--line2);border-radius:20px;padding:18px;background:rgba(8,11,20,.92)}
+.wire small{font:11px var(--mono);letter-spacing:.2em;text-transform:uppercase;color:var(--violetb)}
+.hub{margin:12px 0 0;border:1px solid var(--cyanb);border-radius:12px;padding:10px;text-align:center;font:500 15px var(--sg);box-shadow:0 0 24px -8px var(--cyanb)}
+.nodes{margin-left:14px;border-left:2px solid rgba(63,224,240,.5)}
+.node{position:relative;display:grid;grid-template-columns:minmax(0,150px) minmax(0,1fr) 62px;align-items:center;gap:10px;padding:9px 0 9px 22px;font-size:13.5px}
+.node:before{content:"";position:absolute;left:0;top:50%;width:16px;border-top:2px solid rgba(63,224,240,.5)}
+.node .g{height:12px;border-radius:6px;background:#1a2238;overflow:hidden}.node .g i{display:block;height:100%;border-radius:6px;background:linear-gradient(90deg,var(--violet),var(--cyanb))}
+.node b{font:500 12.5px var(--mono);text-align:right}
+.facts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:12px}
+.facts div{border:1px solid var(--line);border-radius:14px;padding:12px}.facts b{display:block;font:500 24px var(--sg);color:var(--cyanb)}.facts span{display:block;font-size:12.5px;line-height:1.4;color:var(--muted)}
+.rig ul{margin:14px 0 0 18px;color:#c9d0de;font-size:14.5px;display:grid;gap:8px}
+@media(max-width:900px){.house{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:640px){.house,.gear{grid-template-columns:1fr}.wide img{aspect-ratio:3/2}.node{grid-template-columns:minmax(0,112px) minmax(0,1fr) 56px;font-size:12.5px}}
+.blink{animation:blink 1.4s steps(2,start) infinite}@keyframes blink{50%{opacity:.15}}
+.float{animation:float 3s ease-in-out infinite}@keyframes float{50%{transform:translateY(-6px)}}
+.wave{animation:wave 3.2s linear infinite}@keyframes wave{to{transform:translateX(-40px)}}
+.head{animation:head 2.2s ease-in-out infinite alternate}@keyframes head{from{transform:translateX(-14px)}to{transform:translateX(14px)}}
+.grow{transform-origin:bottom!important;animation:grow 5s ease-in infinite}@keyframes grow{from{transform:scaleY(.05)}80%,to{transform:scaleY(1)}}
+.draw{stroke-dasharray:260;animation:draw 4s ease-in-out infinite}@keyframes draw{from{stroke-dashoffset:260}60%,to{stroke-dashoffset:0}}
+.rot{animation:spin 9s linear infinite}
+.swing{transform-origin:left bottom!important;animation:swing 3s ease-in-out infinite alternate}@keyframes swing{from{transform:rotate(-18deg)}to{transform:rotate(16deg)}}
+.beam{transform-origin:top!important;animation:beam 4s ease-in-out infinite alternate}@keyframes beam{from{transform:rotate(-22deg)}to{transform:rotate(22deg)}}
+.rise2{animation:bub 2.4s ease-in infinite}@keyframes bub{from{opacity:1;transform:translateY(0)}to{opacity:0;transform:translateY(-30px)}}
+.fly{animation:fly 11s linear infinite}@keyframes fly{from{transform:translateX(-160px)}to{transform:translateX(420px)}}
+</style>
+<section id="lab"><div class="wrap">
+<div class="kicker"><b>01</b>Explore the lab</div>
+<h2>Tap a room. <em>See it wake up.</em></h2>
+<p class="lead">Here's what I'm visualizing: a rice-field villa where people live close to the work. It's a concept, not a floor plan.</p>
+<div class="labbar"><button class="btn solid" id="power" type="button">Lights out</button><span class="online" id="online" aria-live="polite">Booting the lab</span></div>
+<figure class="shot"><img src="img/villa.jpg" alt="Concept villa lab among rice fields in Hoi An at golden hour: tiled roofs, long pool, rooftop telescope and solar panels"><figcaption>The villa as I picture it: quiet, among the rice fields of Hoi An (part of Da Nang city), with the work behind glass rather than behind walls.</figcaption></figure>
+<div class="house" id="house">
+<article class="room wide" data-r="deck"><button type="button" aria-expanded="false"><img src="img/deck.jpg" alt="Rooftop deck with telescope and solar panels above moonlit rice fields" loading="lazy" decoding="async"><span><i></i>Stargazing deck and solar roof<b>+</b></span></button><div class="more" hidden></div></article>
+<article class="room r" data-r="suites"><button type="button" aria-expanded="false"><img src="img/suites.jpg" alt="Timber bedroom suite opening onto a private garden" loading="lazy" decoding="async"><span><i></i>Team suites<b>+</b></span></button><div class="more" hidden></div></article>
+<article class="room r" data-r="compute"><button type="button" aria-expanded="false"><img src="img/compute.jpg" alt="Glass-walled compute room with three RGB-lit GPU towers" loading="lazy" decoding="async"><span><i></i>Compute room<b>+</b></span></button><div class="more" hidden></div></article>
+<article class="room r" data-r="library"><button type="button" aria-expanded="false"><img src="img/library.jpg" alt="Double-height library with a glass whiteboard and long table" loading="lazy" decoding="async"><span><i></i>Library and whiteboards<b>+</b></span></button><div class="more" hidden></div></article>
+<article class="room r" data-r="living"><button type="button" aria-expanded="false"><img src="img/living.jpg" alt="Bamboo living room with two slim Nixie tube lamps opening onto the pool" loading="lazy" decoding="async"><span><i></i>Giant living room<b>+</b></span></button><div class="more" hidden></div></article>
+<article class="room r" data-r="family"><button type="button" aria-expanded="false"><img src="img/family.jpg" alt="Long dining table set with a shared Vietnamese meal" loading="lazy" decoding="async"><span><i></i>Family room<b>+</b></span></button><div class="more" hidden></div></article>
+<article class="room r" data-r="research"><button type="button" aria-expanded="false"><img src="img/research.jpg" alt="Bright lab with an optics table and instruments" loading="lazy" decoding="async"><span><i></i>Research lab<b>+</b></span></button><div class="more" hidden></div></article>
+<article class="room r" data-r="maker"><button type="button" aria-expanded="false"><img src="img/maker.jpg" alt="Maker space with 3D printers, robot arm and tool wall" loading="lazy" decoding="async"><span><i></i>Maker space<b>+</b></span></button><div class="more" hidden></div></article>
+<article class="room r" data-r="pool"><button type="button" aria-expanded="false"><img src="img/pool.jpg" alt="Indoor pool under a long skylight with stone walls" loading="lazy" decoding="async"><span><i></i>Indoor pool<b>+</b></span></button><div class="more" hidden></div></article>
+<article class="room r" data-r="demo"><button type="button" aria-expanded="false"><img src="img/demo.jpg" alt="Evening demo in an open bamboo hall" loading="lazy" decoding="async"><span><i></i>Demo hall<b>+</b></span></button><div class="more" hidden></div></article>
+</div>
+<p class="renote">Pictures are AI concept renders (Higgsfield), not a real property or the actual machines. The look borrows from Da Nang: bamboo vaults like Naman Retreat, Indochine tile and lanterns like the InterContinental on Son Tra, private pools and walls that open to gardens.</p>
+<div class="rig" id="rig">
+<h3>Inside the compute room</h3>
+<p>Real machines you can buy today, wired together. Pick a size.</p>
+<figure class="shot"><img src="img/laptops.jpg" alt="Workbench with large laptops with RGB keyboards linked to small AI computers" loading="lazy"><figcaption>Concept: big laptops on the bench, linked to the desk-side boxes.</figcaption></figure>
+<div class="pick" role="group" aria-label="Machine list size"><button type="button" data-t="0">Start small</button><button type="button" data-t="1">Scale</button><button type="button" data-t="2">Full vision</button></div>
+<div class="gear" id="gear"></div>
+<div class="wire"><small>Here's what I'm visualizing</small><div class="hub">Fast network switch, 10 to 25 Gb</div><div class="nodes" id="nodes"></div><p class="renote" id="pair"></p><div class="facts" id="facts"></div></div>
+<ul>
+<li>Linked machines do not become one giant graphics card. They are best at running many agents and experiments side by side. One big model can be split across them, but slower.</li>
+<li>Two DGX Sparks are the exception built for pairing: one cable joins them and they share a model.</li>
+<li>Prices are US listings checked this week. Buying in Vietnam adds tax and import costs, so get a local quote.</li>
+<li>At Scale the machines can pull about 6.4 kW and give it all off as heat. Plan on dedicated circuits and about 2 tons of extra air conditioning (3 tons at Full vision). Keep the machines in a sealed, air-conditioned glass room, away from sea air and humidity.</li>
+</ul>
+</div>
+</div></section>
+
+<style>
+@keyframes slide{from{opacity:0;transform:translateX(30px);filter:blur(6px)}}
+.tiers{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:28px}
+.tiers button{border:1px solid var(--line);border-radius:18px;background:rgba(14,19,34,.82);min-height:76px;padding:10px;font:500 19px var(--sg);transition:.35s var(--ease)}
+.tiers button small{display:block;font:11px/1.5 var(--mono);color:var(--muted);letter-spacing:.06em}
+.tiers button[aria-pressed=true]{border-color:var(--cyanb);box-shadow:0 0 34px -10px var(--cyanb);background:rgba(63,224,240,.1);transform:translateY(-3px)}
+.dials{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-top:10px}
+.dial{border:1px solid var(--line);border-radius:16px;background:rgba(11,15,26,.82);padding:12px;min-width:0}
+.dial>span{display:block;font:10.5px var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin-bottom:8px}
+.step{display:flex;align-items:center;justify-content:space-between;gap:6px}
+.step button{width:44px;height:44px;flex:none;border-radius:12px;border:1px solid var(--line2);background:none;font:500 22px var(--sg)}
+.step button:hover{border-color:var(--cyanb);color:var(--cyanb)}.step button:disabled{opacity:.3}
+.step b{font:500 26px var(--sg);font-variant-numeric:tabular-nums}
+.dial select{width:100%;min-height:44px;border-radius:12px;border:1px solid var(--line2);background:var(--ink2);color:var(--text);font:500 15px var(--sg);padding:0 10px}
+.totals{display:grid;grid-template-columns:1.2fr 1fr 1fr;gap:10px;margin-top:16px}
+.tot{border:1px solid var(--line2);border-radius:22px;padding:20px;background:linear-gradient(135deg,rgba(63,224,240,.12),rgba(157,143,255,.14));min-width:0}
+.tot span{display:block;font:11px var(--mono);letter-spacing:.18em;text-transform:uppercase;color:var(--muted)}
+.tot b{display:block;font:500 clamp(30px,4.6vw,50px)/1.15 var(--sg);font-variant-numeric:tabular-nums;white-space:nowrap}
+.tot:first-child b{color:var(--cyanb)}
+.split{margin-top:18px;border:1px solid var(--line);border-radius:22px;padding:20px;background:rgba(14,19,34,.82)}
+.bars{display:flex;height:26px;border-radius:10px;overflow:hidden;background:#1a2238}
+.bars i{display:block;height:100%;width:0;transition:width .9s var(--ease)}
+.capline{margin-top:14px;font:400 clamp(17px,2.2vw,21px)/1.45 var(--sg)}.capline b{font-weight:500;color:var(--cyanb)}
+.cats{display:grid;gap:10px;margin-top:10px}
+.cats details{border:1px solid var(--line);border-radius:16px;background:rgba(14,19,34,.85);padding:0 16px}
+.cats details[open]{border-color:var(--violetb)}
+.cats summary{cursor:pointer;list-style:none;display:flex;align-items:center;gap:12px;padding:15px 0;font:500 16px var(--sg)}
+.cats summary::-webkit-details-marker{display:none}
+.cats summary i{width:12px;height:12px;border-radius:4px;flex:none}
+.cats summary span{flex:1;min-width:0}.cats summary b{font:500 18px var(--sg);font-variant-numeric:tabular-nums}
+.cats summary:after{content:"+";color:var(--cyanb);transition:transform .4s var(--ease)}.cats details[open] summary:after{transform:rotate(135deg)}
+.line{display:flex;justify-content:space-between;gap:14px;border-top:1px solid var(--line);padding:11px 0;font-size:14.5px}
+.line div{min-width:0}.line small{display:block;color:var(--muted);font-size:12.5px;line-height:1.5}
+.line b{font:500 14px var(--mono);white-space:nowrap;font-variant-numeric:tabular-nums}
+.tag{font:9.5px var(--mono);letter-spacing:.1em;text-transform:uppercase;border:1px solid var(--line2);border-radius:99px;padding:1px 7px;margin-left:8px;color:var(--muted);white-space:nowrap}
+.tag.l{color:var(--cyanb);border-color:rgba(63,224,240,.45)}
+.sub{font:11px var(--mono);letter-spacing:.2em;text-transform:uppercase;color:var(--muted);margin:38px 0 12px}
+.qs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.qs article{border:1px solid var(--line);border-radius:18px;padding:16px;background:linear-gradient(160deg,rgba(14,19,34,.92),rgba(8,11,20,.85));transition:transform .4s var(--ease),border-color .4s}
+.qs article:hover{transform:translateY(-4px);border-color:var(--line2)}
+.qs h3{font:500 17px/1.3 var(--sg);margin-bottom:8px}.qs p{font-size:13.5px;color:var(--muted)}
+.note{margin-top:14px;color:var(--muted);font-size:14px;max-width:80ch}
+@media(max-width:860px){.dials{grid-template-columns:repeat(2,minmax(0,1fr))}.totals{grid-template-columns:1fr 1fr}.tot:first-child{grid-column:1/-1}.tot{padding:16px}.qs{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:480px){.tiers{gap:6px}.tiers button{font-size:16px;padding:8px 4px}.tiers button small{font-size:9.5px;letter-spacing:0}.tot b{font-size:28px}.qs{grid-template-columns:1fr}}
+</style>
+<section id="budget"><div class="wrap">
+<div class="kicker"><b>02</b>The budget</div>
+<h2>Every need. <em>Every want.</em></h2>
+<p class="lead">Here's what I'm visualizing it costs to run. Pick a size, then adjust. All figures in US dollars, planning numbers rather than quotes.</p>
+<div class="tiers" role="group" aria-label="Lab size">
+<button type="button" data-t="0" aria-pressed="true">Start small<small>Prove it works</small></button>
+<button type="button" data-t="1" aria-pressed="false">Scale<small>Zeus at scale</small></button>
+<button type="button" data-t="2" aria-pressed="false">Full vision<small>A reserved GPU node</small></button>
+</div>
+<div class="dials">
+<div class="dial"><span>People in the lab</span><div class="step" data-k="n" data-min="3" data-max="10"><button type="button" data-d="-1" aria-label="Fewer people">−</button><b aria-live="polite">5</b><button type="button" data-d="1" aria-label="More people">+</button></div></div>
+<div class="dial"><span>Claude Ultra per person</span><div class="step" data-k="p" data-min="1" data-max="5"><button type="button" data-d="-1" aria-label="Fewer plans">−</button><b aria-live="polite">3</b><button type="button" data-d="1" aria-label="More plans">+</button></div></div>
+<div class="dial"><span>Grab meals, each per day</span><div class="step" data-k="g" data-min="0" data-max="3"><button type="button" data-d="-1" aria-label="Fewer delivered meals">−</button><b aria-live="polite">1</b><button type="button" data-d="1" aria-label="More delivered meals">+</button></div></div>
+<div class="dial"><span>Chef</span><select id="chef" aria-label="Chef option"><option value="0">No chef</option><option value="1">Local cook</option><option value="2" selected>Private chef</option><option value="3">Western-trained</option></select></div>
+</div>
+<div class="totals" aria-live="polite">
+<div class="tot"><span>Per month</span><b id="tm">$0</b></div>
+<div class="tot"><span>One-time setup</span><b id="to">$0</b></div>
+<div class="tot"><span>First year</span><b id="ty">$0</b></div>
+</div>
+<div class="split">
+<div class="bars" id="bars" role="img" aria-label="Where the monthly money goes"></div>
+<p class="capline" id="capline"></p>
+</div>
+<div class="sub">Monthly, tap to open</div>
+<div class="cats" id="cats"></div>
+<div class="sub">Bought once</div>
+<div class="cats" id="once"></div>
+<p class="note">Totals include a 15% cushion. Team pay covers hired people. "Listed" means based on a published price or listing; "estimate" means a planning figure that still needs a quote.</p>
+<p class="note" id="buy"></p>
+<p class="note">Da Nang has a policy that can cover up to 75% of some research projects, capped at about $115,000 each. Eligibility needs checking.</p>
+<div class="sub">What the compute is for: proposed questions</div>
+<div class="qs">
+<article><h3>Which close passes in orbit get missed?</h3><p>Screens public satellite orbit data. Mostly GPU and CPU hours, plus AI review of each flagged pass.</p></article>
+<article><h3>Are there cold brown dwarfs hiding in SPHEREx data?</h3><p>Pulls and fits spectra across public sky data. Bursts of cloud GPU and lots of storage.</p></article>
+<article><h3>Can AI research agents find results that hold up?</h3><p>Zeus runs the same tests many times against rivals. This is where AI plans and API budget go.</p></article>
+<article><h3>How much cheaper can each discovery get?</h3><p>Routes easy steps to local models and hard ones to frontier models, then measures cost and energy.</p></article>
+</div>
+</div></section>
+<style>
+.path{width:100%;height:auto;display:block;margin-top:24px;overflow:visible}
+.quarters{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-top:10px}
+.quarters button{border:1px solid var(--line);border-radius:16px;background:rgba(14,19,34,.8);min-height:64px;font:500 20px var(--sg);transition:.35s var(--ease)}
+.quarters button small{display:block;font:10.5px var(--mono);letter-spacing:.14em;color:var(--muted);text-transform:uppercase}
+.quarters button[aria-pressed=true]{border-color:var(--cyanb);box-shadow:0 0 30px -10px var(--cyanb);transform:translateY(-4px)}
+.qtext{margin-top:14px;font:400 clamp(19px,2.6vw,28px)/1.35 var(--sg);min-height:80px}
+.qtext span{display:inline-block;animation:slide .6s var(--ease) both}
+</style>
+<section id="flight"><div class="wrap">
+<div class="kicker"><b>03</b>Flight plan</div>
+<h2>Four burns <em>to orbit.</em></h2>
+<svg class="path" viewBox="0 0 800 190" aria-hidden="true">
+<path id="arcp" d="M20 170C220 170 260 40 420 70S640 130 780 24" fill="none" stroke="#8caadc" stroke-opacity=".35" stroke-width="2" stroke-dasharray="3 8"/>
+<path id="done" d="M20 170C220 170 260 40 420 70S640 130 780 24" fill="none" stroke="#3fe0f0" stroke-width="3"/>
+<circle cx="780" cy="24" r="17" fill="#6d5bf0"/><ellipse cx="780" cy="24" rx="30" ry="8" fill="none" stroke="#9d8fff" transform="rotate(-18 780 24)"/>
+<g id="sat"><circle r="16" fill="#3fe0f0" opacity=".22"/><circle r="7" fill="#e7ecf5"/><path d="M-24-3h12v6h-12zM12-3h12v6H12z" fill="#3fe0f0"/></g>
+</svg>
+<div class="quarters" id="quarters">
+<button type="button" aria-pressed="true">Q1<small>Jan to Mar</small></button><button type="button" aria-pressed="false">Q2<small>Apr to Jun</small></button><button type="button" aria-pressed="false">Q3<small>Jul to Sep</small></button><button type="button" aria-pressed="false">Q4<small>Oct to Dec</small></button>
+</div>
+<p class="qtext" id="qtext" aria-live="polite"><span>Lab brief, lawyer, director, two problems, first sponsors.</span></p>
+</div></section>
+
+<div class="wrap"><footer>Prices checked 1 January 2027. Sources: <a href="https://videocardz.com/newz/msi-marks-its-40th-anniversary-with-a-7000-laptop-few-can-afford" target="_blank" rel="noopener">MSI Titan 18 HX price</a>, <a href="https://datacenterdisk.com/gaming-pc-price-tracker" target="_blank" rel="noopener">RTX 5090 desktop prices</a>, <a href="https://gpuwerk.com/blog/rtx-pro-6000-blackwell-specs-price" target="_blank" rel="noopener">RTX PRO 6000 price</a>, <a href="https://www.spheron.network/blog/nvidia-dgx-spark-64gb-price-specs-and-sync-clustering-2026" target="_blank" rel="noopener">DGX Spark price and linking</a>, <a href="https://claude.com/pricing" target="_blank" rel="noopener">Claude pricing</a>, <a href="https://amcompute.com/gpu-cloud-prices/h200" target="_blank" rel="noopener">GPU rates</a>, <a href="https://www.morphllm.com/pricing/compute" target="_blank" rel="noopener">B300 rate</a>, <a href="https://www.fazwaz.vn/property-rent/4-bedroom-villa-for-rent-in-cam-thanh-quang-nam-u6994978" target="_blank" rel="noopener">Casamia 4 bed pool villa</a>, <a href="https://www.fazwaz.vn/property-for-rent/vietnam/quang-nam/hoi-an/cam-chau?page=4" target="_blank" rel="noopener">Cam Chau villa rents</a>, <a href="https://hoianhouse.com/property/5-beds-5-baths-home-with-swimming-pool/" target="_blank" rel="noopener">An My paddy-view villa</a>, <a href="https://www.razer.com/ai/razer-ava-holo" target="_blank" rel="noopener">Razer AVA</a>, <a href="https://www.razer.com/concepts/project-ava/reservation" target="_blank" rel="noopener">Razer AVA reservation terms</a>, <a href="https://aniday.com/en/hire/vietnam/ai-machine-learning-engineer-144" target="_blank" rel="noopener">Vietnam AI salaries</a>, <a href="https://vietnamkb.com/living-in-vietnam/domestic-helper-nanny-driver-guide" target="_blank" rel="noopener">cook rates</a>, <a href="https://vietnamspot.ru/en/blog/da-nang-food-hotels-prices" target="_blank" rel="noopener">meal prices</a>, <a href="https://blog.bambulab.com/bambu-lab-launches-h2d-pro-for-enterprise-manufacturing/" target="_blank" rel="noopener">3D printer price</a>, <a href="https://news.laodong.vn/kinh-doanh/viettel-chinh-thuc-ra-mat-goi-cuoc-giga--sieu-toc-do-cho-moi-trai-nghiem-1601247.ldo" target="_blank" rel="noopener">internet plans</a>, <a href="https://en.baoquocte.vn/da-nang-implements-special-policies-to-empower-enterprises-to-reach-global-markets-487377.html" target="_blank" rel="noopener">research support policy</a>. Other AI subscription prices come from published roundups. Exchange rate about 26,300 dong to the dollar.</footer></div>
+<script>
+
+(()=>{
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const still=matchMedia('(prefers-reduced-motion: reduce)');
+/* starfield with shooting stars */
+const cv=$('#stars'),cx=cv.getContext('2d');let W,H,D,stars=[],shoot=null,mx=0,my=0;
+function size(){D=Math.min(devicePixelRatio||1,2);W=cv.width=innerWidth*D;H=cv.height=innerHeight*D;const n=Math.min(280,Math.floor(innerWidth*innerHeight/4200));stars=Array.from({length:n},()=>({x:Math.random()*W,y:Math.random()*H*1.6,z:Math.random()*.9+.1,r:Math.random()*1.3+.3,t:Math.random()*6.28,c:Math.random()<.16?(Math.random()<.5?'63,224,240':'157,143,255'):'231,236,245'}))}
+function draw(ts){cx.clearRect(0,0,W,H);const m=still.matches;for(const s of stars){const span=H*1.6,y=(((s.y-scrollY*D*s.z*.25-(m?0:ts*.006*s.z*D))%span)+span)%span-H*.3;const tw=m?.8:.55+.45*Math.sin(ts*.0014*s.z+s.t);cx.beginPath();cx.arc(s.x+mx*s.z*18*D,y+my*s.z*12*D,s.r*D*(s.z+.3),0,6.283);cx.fillStyle=`rgba(${s.c},${(.25+.65*s.z)*tw})`;cx.fill()}
+if(!m){if(!shoot&&Math.random()<.006)shoot={x:Math.random()*W*.7,y:Math.random()*H*.4,l:0};if(shoot){shoot.l+=.025;const x=shoot.x+shoot.l*W*.35,y=shoot.y+shoot.l*H*.18,g=cx.createLinearGradient(x-90*D,y-46*D,x,y);g.addColorStop(0,'rgba(63,224,240,0)');g.addColorStop(1,`rgba(231,236,245,${1-shoot.l})`);cx.strokeStyle=g;cx.lineWidth=2*D;cx.beginPath();cx.moveTo(x-90*D,y-46*D);cx.lineTo(x,y);cx.stroke();if(shoot.l>=1)shoot=null}requestAnimationFrame(draw)}}
+size();addEventListener('resize',size);requestAnimationFrame(draw);still.addEventListener('change',()=>requestAnimationFrame(draw));
+addEventListener('pointermove',e=>{mx=e.clientX/innerWidth-.5;my=e.clientY/innerHeight-.5;if(!still.matches)$('#orbit').style.transform=`perspective(900px) rotateY(${mx*14}deg) rotateX(${-my*14}deg)`},{passive:true});
+addEventListener('scroll',()=>{const m=document.documentElement.scrollHeight-innerHeight;$('#progress').style.width=(m>0?scrollY/m*100:0)+'%';if(still.matches)draw(0)},{passive:true});
+/* countdown */
+const end=new Date('2027-12-31T23:59:59+07:00').getTime();
+function tick(){let s=Math.max(0,Math.floor((end-Date.now())/1000));const p=v=>String(v).padStart(2,'0');$('#cd').textContent=Math.floor(s/86400);$('#ch').textContent=p(Math.floor(s/3600)%24);$('#cm').textContent=p(Math.floor(s/60)%60);$('#cs').textContent=p(s%60)}
+tick();setInterval(tick,1000);
+/* rooms */
+const R={deck:['Stargazing deck and solar roof','Night sky sessions, satellite passes and clean power from the roof.','Choose a site where the roof can take panels.'],suites:['Team suites','People live close to the work, with quiet space to rest.','Decide how many live in: plan the villa around that number.'],compute:['Compute room','Training, simulation and agents running around the clock.','Compute pledged in writing by 30 June.'],library:['Library and whiteboards','Where a hard problem gets taken apart and drawn.','Pick the first two big problems by 31 March.'],living:['Giant living room','The heart of the hub: talks, visitors and late-night ideas.','First demo night once the doors open.'],family:['Family room','Shared meals and small conversations that build a team.','Name the founding team.'],research:['Research lab','Experiments, measurements and honest tests of what works.','Pilot project shown by 30 June.'],maker:['Maker space','Ideas become objects: 3D printers, electronics benches and rapid prototypes.','A starter bench running before the doors open.'],pool:['Indoor pool','A place to switch off, so ideas can surface.','Confirm a property with one, or budget to build it.'],demo:['Demo hall','Where the city and sponsors see the work.','Three projects published by 31 December.']};
+const rooms=$$('.room');let timers=[];
+function count(){const n=$$('.room.on').length;$('#online').textContent=n+' of '+rooms.length+' rooms online';$('#power').textContent=n===rooms.length?'Lights out':'Power up all'}
+function boot(){timers.forEach(clearTimeout);timers=rooms.map((r,i)=>setTimeout(()=>{r.classList.add('on');count()},still.matches?0:i*180))}
+function select(r){const was=r.classList.contains('sel');rooms.forEach(x=>{x.classList.remove('sel');x.querySelector('button').setAttribute('aria-expanded','false');x.querySelector('.more').hidden=true});if(was)return;r.classList.add('sel');r.querySelector('button').setAttribute('aria-expanded','true');const d=R[r.dataset.r],m=r.querySelector('.more');m.innerHTML=`<small>What happens here</small><p>${d[1]}</p><small>2027 step</small><p>${d[2]}</p>`;m.hidden=false}
+rooms.forEach(r=>r.querySelector('button').addEventListener('click',()=>{r.classList.add('on');select(r);count()}));
+$('#power').addEventListener('click',()=>{if($$('.room.on').length===rooms.length){timers.forEach(clearTimeout);rooms.forEach(r=>r.classList.remove('on'));count()}else boot()});
+if('IntersectionObserver'in window){const io=new IntersectionObserver(e=>{if(e[0].isIntersecting){boot();io.disconnect()}},{threshold:.03});io.observe($('#house'))}else boot();
+/* fireworks */
+const b=$('#burst'),bx=b.getContext('2d');let parts=[];
+function boom(x,y,n){if(still.matches)return;b.width=innerWidth;b.height=innerHeight;const go=!parts.length;for(let i=0;i<n;i++){const a=Math.random()*6.28,v=Math.random()*7+2;parts.push({x,y,vx:Math.cos(a)*v,vy:Math.sin(a)*v-2,l:1,c:['#3fe0f0','#9d8fff','#ffc56b','#e7ecf5'][i%4]})}if(go)requestAnimationFrame(step)}
+function step(){bx.clearRect(0,0,b.width,b.height);parts=parts.filter(p=>p.l>0);for(const p of parts){p.x+=p.vx;p.y+=p.vy;p.vy+=.13;p.l-=.014;bx.globalAlpha=Math.max(0,p.l);bx.fillStyle=p.c;bx.fillRect(p.x,p.y,4,4)}if(parts.length)requestAnimationFrame(step);else bx.clearRect(0,0,b.width,b.height)}
+/* budget */
+const state={t:0,n:5,p:3,g:1,c:2};
+const COL={ai:'#3fe0f0',cloud:'#6d5bf0',pay:'#9d8fff',home:'#ffc56b',food:'#ff8fab',run:'#7f8aa3'};
+const FLEET=[
+{name:'RTX PRO 6000 workstation',gb:96,kw:1,price:25000,n:[1,2,4],listed:false,spec:'96 GB on one card. The heavy lifter for large models and training.',cost:'Card $16,000 to $20,000; about $25,000 built'},
+{name:'RTX 5090 RGB tower',gb:32,kw:.9,price:9000,n:[1,3,4],listed:true,spec:'32 GB. Lit-up desktop for simulation, vision and agent runs.',cost:'About $9,000 built'},
+{name:'MSI Titan 18 HX laptop',gb:24,kw:.4,price:7000,n:[1,3,5],listed:true,spec:'RTX 5090 Laptop with 24 GB, per-key RGB. Goes to demos and field work.',cost:'About $7,000'},
+{name:'NVIDIA DGX Spark',gb:128,kw:.24,price:6950,n:[0,2,4],listed:true,spec:'128 GB of shared memory in a small box. Slower, but holds big models.',cost:'$6,950'}];
+const LINK=[1500,5000,12000],peakKw=t=>FLEET.reduce((a,f)=>a+f.n[t]*f.kw,0);
+function drawRig(t){const on=FLEET.filter(f=>f.n[t]);
+$('#gear').innerHTML=FLEET.map(f=>`<article class="${f.n[t]?'':'off'}"><h4>${f.name}<em>× ${f.n[t]}</em></h4><p>${f.spec}</p><p class="pr">${f.cost} each${f.n[t]?'':' · not in this size'}</p></article>`).join('');
+$('#nodes').innerHTML=on.flatMap(f=>Array.from({length:f.n[t]},(_,i)=>`<div class="node"><span>${f.name.replace(/^NVIDIA |^MSI | workstation| laptop| RGB/g,'')}${f.n[t]>1?' '+(i+1):''}</span><div class="g"><i style="width:${f.gb/128*100}%"></i></div><b>${f.gb} GB</b></div>`)).join('');
+$('#pair').textContent=FLEET[3].n[t]?`The DGX Sparks are also cabled to each other in pairs at 200 Gb.`:'';
+const gb=on.reduce((a,f)=>a+f.gb*f.n[t],0),count=on.reduce((a,f)=>a+f.n[t],0);
+$('#facts').innerHTML=`<div><b>${count} machines</b><span>${gb.toLocaleString('en-US')} GB of GPU memory in total, spread across them</span></div><div><b>${peakKw(t).toFixed(1)} kW</b><span>rough peak power draw, before cooling</span></div>`;
+$$('.pick button').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.t===t))}
+const money=v=>'$'+Math.round(v).toLocaleString('en-US');
+function model(s){const{t,n,p,g,c}=s,k=a=>a[t];
+const L=(name,v,listed,note)=>({name,v,listed,note});
+const rent=k([2000,4000,8000]),kwh=Math.round(k([2000,3000,5000])+peakKw(t)*720*.6*1.33);
+const chefPay=[0,400,800,1800][c];
+const monthly=[
+['ai','AI and software',[
+L('Claude Ultra plans',n*p*200,true,`${n*p} plans at $200. Plan mix to be confirmed with Anthropic.`),
+L('Claude API for Zeus automation',k([1500,5000,15000]),false,'Agents running outside the chat plans.'),
+L('ChatGPT Pro, Google AI Ultra, SuperGrok Heavy',k([700,n*400+300,n*700]),true,['One of each','ChatGPT and Google per person, one SuperGrok','All three per person'][t]),
+L('Software and creative tools',n*k([100,200,300]),false,'Code, design, video, voice and office tools.'),
+L('Shared brain: memory and backups',k([100,300,600]),false,'One knowledge base everyone and every agent reads.')]],
+['cloud','Cloud GPU compute',[
+t<2?L('Rented H200 GPUs',k([300,1500,0])*4.47,true,`${k([300,'1,500',0])} GPU-hours at a $4.47 median rate.`):L('Reserved 8-GPU B300 node',8*730*6.39,true,'Around the clock at a published $6.39 per GPU-hour. Others list about $4.35 to $8.50.')]],
+['pay','Team pay',[
+L(`${n-1} hired researchers and engineers`,(n-1)*k([1800,2800,4000])*1.3,false,`${money(k([1800,2800,4000]))} gross each, times 1.3 for employer costs and 13th month. Vietnam AI roles run about $690 to $5,770.`)]],
+['home','Villa and utilities',[
+L('Whole pool villa rent, Hoi An',rent,false,['A whole 4 to 5 bedroom house with its own pool. New ones in Cam Chau are listed around $1,730 on a one-year contract.','A whole 4 to 5 bedroom house with its own pool, not priced per room. Listings run about $700 to $3,840 a month, budgeted above the top.','Two whole pool villas at about $4,000 each. My estimate: no pair was checked.'][t]),
+L('Electricity',kwh*.146,false,`About ${kwh.toLocaleString('en-US')} kWh at $0.146, computers busy 60% of the time, their cooling included.`),
+L('Fiber internet, two lines',k([60,100,200]),false,'Home gigabit starts near $12; business service costs more.'),
+L('Cleaning, pool and garden',k([500,900,1800]),false),
+L('Security',k([0,800,1600]),false)]],
+['food','Food: Grab and chef',[
+L('Grab food delivery',n*g*30*5.5,false,`${g} a day each at about $5.50 a meal, delivery included.`),
+L(['No chef','Local cook','Private chef','Western-trained chef'][c],chefPay*13/12,c===1,['Delivery only.','Local cooks run about $250 to $500, plus a Tet bonus.','Plans menus and cooks daily. Includes a Tet bonus.','Premium option. Includes a Tet bonus.'][c]),
+L('Groceries for the kitchen',c?n*8*30:0,false,'About $8 per person per day.')]],
+['run','Running the lab',[
+L('Legal, accounting and visas',k([400,800,1500]),false),
+L('Insurance, health included',n*k([60,120,200]),false),
+L('Research travel and publishing',k([500,1500,4000]),false),
+L('Grab rides',n*k([60,90,150]),false),
+L('Maker supplies',k([200,600,2000]),false,'Filament, electronics and parts.')]]];
+const once=[
+['cloud','Compute and shared brain',[
+...FLEET.filter(f=>f.n[t]).map(f=>L(`${f.n[t]} × ${f.name}`,f.n[t]*f.price,f.listed,`${f.cost} each.`)),
+L('Network switch, cables, rack and backup power',LINK[t],false),
+L('Brain server and storage',k([8000,15000,25000]),false),
+L(`${k([1,2,2])} × Razer AVA desk hologram`,k([1,2,2])*1300,false,'Razer has not posted a price; each takes a $20 refundable reservation. Outside guesses run from about $150 to $1,299, so budgeted at $1,300 each. Reservations ship to the US only. Needs a Windows PC, and has a camera and mic.'),
+L('Laptops and screens for everyone else',Math.max(0,n-FLEET[2].n[t])*k([2500,3500,4500]),false,'People without a Titan.')]],
+['pay','Maker space',[
+L('3D printers',k([2*899,2*3799+2*899,4*3799+2*899]),true,['2 Bambu X2D Combo','2 Bambu H2D Pro and 2 X2D Combo','4 Bambu H2D Pro and 2 X2D Combo'][t]),
+L('Electronics, laser and CNC benches',k([3000,8000,40000]),false)]],
+['home','Building and setup',[
+L('Furniture, sound and screens, demo hall, stargazing deck',k([10000,35000,100000]),false),
+L('Villa deposit, 2 months',rent*2,false),
+L('Compute and maker room fit-out',k([3000,8000,20000]),false,'3-phase power, cooling and ventilation. Placeholder until an electrician quotes it.'),
+L('Registration and legal setup',k([5000,8000,15000]),false),
+L('Indoor pool build',k([0,0,60000]),false,t<2?'Not in this size. The villa listings found mention no indoor pool.':'Placeholder until a builder quotes it.')]]];
+const sum=g=>g[2].reduce((a,l)=>a+l.v,0),all=x=>x.reduce((a,g)=>a+sum(g),0);
+const m=all(monthly)*1.15,o=all(once)*1.15;
+return{monthly,once,sum,m,o,y:o+12*m}}
+const shown={tm:0,to:0,ty:0},anim={};
+function countTo(id,v){cancelAnimationFrame(anim[id]);if(still.matches){shown[id]=v;$('#'+id).textContent=money(v);return}const a=shown[id],t0=performance.now();const go=t=>{const q=Math.min(1,Math.max(0,(t-t0)/700)),e=1-Math.pow(1-q,3);shown[id]=a+(v-a)*e;$('#'+id).textContent=money(shown[id]);if(q<1)anim[id]=requestAnimationFrame(go)};anim[id]=requestAnimationFrame(go)}
+function groups(el,list,sum){const open=new Set($$('#'+el+' details[open]').map(d=>d.dataset.g));$('#'+el).innerHTML=list.map(g=>`<details data-g="${g[1]}"${open.has(g[1])?' open':''}><summary><i style="background:${COL[g[0]]}"></i><span>${g[1]}</span><b>${money(sum(g))}</b></summary>${g[2].map(l=>`<div class="line"><div>${l.name}<span class="tag${l.listed?' l':''}">${l.listed?'listed':'estimate'}</span>${l.note?`<small>${l.note}</small>`:''}</div><b>${money(l.v)}</b></div>`).join('')}</details>`).join('')}
+const bars=$('#bars');Object.keys(COL).forEach(k=>{const i=document.createElement('i');i.style.background=COL[k];bars.appendChild(i)});
+function render(){const r=model(state);drawRig(state.t);countTo('tm',r.m);countTo('to',r.o);countTo('ty',r.y);
+const raw=r.monthly.reduce((a,g)=>a+r.sum(g),0);[...bars.children].forEach((b,i)=>{const g=r.monthly[i],pc=r.sum(g)/raw*100;b.style.width=pc+'%';b.title=g[1]+' '+Math.round(pc)+'%'});
+const share=Math.round((r.sum(r.monthly[0])+r.sum(r.monthly[1]))/raw*100);
+const api=[1500,5000,15000][state.t],tok=(api/3.6/1000).toFixed(1),hrs=['300','1,500','5,840'][state.t];
+$('#capline').innerHTML=`<b>${share}%</b> of the monthly bill is compute and AI, the part a cloud or AI sponsor could cover with credits. It buys <b>${hrs} GPU-hours</b>, about <b>${tok} billion</b> Sonnet 5.6 API tokens (four in for each one out) and <b>${state.n*state.p} Claude Ultra plans</b>.`;
+groups('cats',r.monthly,r.sum);groups('once',r.once,r.sum);
+const rentNode=8*730*6.39,own=575000,run=15*280;
+$('#buy').textContent=state.t===2?`Rent or own? An 8-GPU B300 server costs about $500,000 to $650,000, plus roughly ${money(run)} a month to power and host. At these rates, owning pays off after about ${Math.round(own/(rentNode-run))} months of round-the-clock use.`:'Renting GPUs first avoids a $500,000+ server purchase until the work proves it is needed.'}
+$$('.tiers button').forEach(b=>b.addEventListener('click',e=>{state.t=+b.dataset.t;$$('.tiers button').forEach(x=>x.setAttribute('aria-pressed',x===b));render();if(state.t===2){const q=b.getBoundingClientRect();boom(q.x+q.width/2,q.y+q.height/2,120)}}));
+$$('.step').forEach(s=>{const k=s.dataset.k,[minus,plus]=s.querySelectorAll('button'),out=s.querySelector('b');const set=v=>{state[k]=Math.min(+s.dataset.max,Math.max(+s.dataset.min,v));out.textContent=state[k];minus.disabled=state[k]<=+s.dataset.min;plus.disabled=state[k]>=+s.dataset.max;render()};minus.addEventListener('click',()=>set(state[k]-1));plus.addEventListener('click',()=>set(state[k]+1));set(state[k])});
+$('#chef').addEventListener('change',e=>{state.c=+e.target.value;render()});
+$$('.pick button').forEach(b=>b.addEventListener('click',()=>$(`.tiers button[data-t="${b.dataset.t}"]`).click()));
+/* flight path */
+const path=$('#arcp'),done=$('#done'),sat=$('#sat'),L=path.getTotalLength();let at=0,raf;
+const Q=['Lab brief, lawyer, director, two problems, first sponsors.','Pilot project, signed commitments, application filed.','Registration, lease, fit out, hardware in.','Doors open, projects run, demo nights, plan 2028.'],stop=[.14,.4,.66,1];
+done.style.strokeDasharray=L;
+function place(f){at=f;const p=path.getPointAtLength(f*L);sat.setAttribute('transform',`translate(${p.x} ${p.y})`);done.style.strokeDashoffset=L*(1-f)}
+function fly(to){cancelAnimationFrame(raf);if(still.matches)return place(to);const from=at,t0=performance.now();const go=t=>{const k=Math.min(1,(t-t0)/1100),e=1-Math.pow(1-k,3);place(from+(to-from)*e);if(k<1)raf=requestAnimationFrame(go)};raf=requestAnimationFrame(go)}
+const qb=$$('#quarters button');
+qb.forEach((q,i)=>q.addEventListener('click',()=>{qb.forEach(x=>x.setAttribute('aria-pressed',x===q));$('#qtext').innerHTML='<span>'+Q[i]+'</span>';fly(stop[i])}));
+place(0);fly(stop[0]);
+})();
+</script>
+</body>
+</html>
